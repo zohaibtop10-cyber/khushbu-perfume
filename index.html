@@ -302,8 +302,8 @@ footer .flinks button:hover{text-decoration:underline;text-underline-offset:4px}
 .confirm-box h2{font-family:'Oswald','Arial Narrow','Noto Sans Condensed','Liberation Sans Narrow',sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(42px,6.4vw,80px);line-height:.98;margin:8px 0 18px}
 
 /* ---------- CART DRAWER / TOAST ---------- */
-#overlay{position:fixed;inset:0;background:rgba(16,13,9,.5);z-index:110;opacity:0;pointer-events:none;transition:opacity .4s}
-#overlay.on{opacity:1;pointer-events:auto}
+#overlay{visibility:hidden;position:fixed;inset:0;background:rgba(16,13,9,.5);z-index:110;opacity:0;pointer-events:none;transition:opacity .4s,visibility 0s .4s}
+#overlay.on{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .4s}
 #drawer{visibility:hidden;position:fixed;top:0;right:0;bottom:0;width:min(440px,94vw);background:var(--cream);z-index:120;transform:translateX(103%);transition:transform .55s cubic-bezier(.76,0,.24,1),visibility 0s .55s;display:flex;flex-direction:column}
 #drawer.on{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.76,0,.24,1)}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:24px 26px;border-bottom:1px solid var(--line)}
@@ -321,6 +321,142 @@ footer .flinks button:hover{text-decoration:underline;text-underline-offset:4px}
 .promo-row button{background:#14110d;color:#f4efe6;border-radius:999px;padding:0 22px;font-weight:600;font-size:13px}
 #toast{visibility:hidden;position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:#14110d;color:#f4efe6;border-radius:999px;padding:15px 28px;font-size:14px;font-weight:600;z-index:150;transition:transform .5s cubic-bezier(.22,1,.36,1);max-width:92vw;text-align:center}
 #toast.on{transform:translate(-50%,0);visibility:visible}
+
+/* ---------- RESPONSIVE PASS (320 → desktop) ---------- */
+html,body{overflow-x:clip}
+img{height:auto}
+button{min-height:44px}
+input,select,textarea{font-size:16px}
+.field{font-size:16px;min-height:50px}
+.grid>*,.col-grid>*,.feat-grid>*,.studio-grid>*,.prod-grid>*,.co-grid>*,.making-grid>*,.foot-grid>*{min-width:0}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.col-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.feat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card .fav{width:44px;height:44px}
+.tab,.chip,.mini-add,.size-pill{min-height:44px}
+.details-link{display:inline-flex;align-items:center;min-height:44px}
+footer .flinks button,footer .flinks a{min-height:44px;display:inline-flex;align-items:center}
+.pill-cta{max-width:100%;text-align:center;min-height:52px}
+.add-btn{min-height:56px;min-width:0}
+.add-btn span{min-width:0}
+body.product-open footer{padding-bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cart-item .qty-ctl{width:max-content}
+.cart-item .qty-ctl button{width:40px}
+.sticky-buy{transform:translateY(110%);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.sticky-buy.show{transform:none}
+@media(max-width:1080px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1024px) and (min-width:701px){.feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feat:last-child{grid-column:1/-1}}
+@media(max-width:900px){
+  .col-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding-top:88px}
+  .giant{font-size:clamp(54px,16vw,100px)}
+  .hero-bottle img.bottle{height:min(38svh,400px)}
+  .hero-selector{width:100%}
+  .sel-item{flex:1 1 0;min-width:0;padding:8px 2px}
+  .sel-item img{height:52px}
+  .sel-item span{font-size:9px;letter-spacing:.16em;white-space:nowrap}
+  .size-row{flex-wrap:nowrap}
+  .size-pill{flex:1 1 0;padding:10px 8px;display:flex;align-items:center;justify-content:center}
+  .page{padding-top:108px}
+}
+@media(max-width:860px){
+  .feat-grid{grid-template-columns:minmax(0,1fr)}
+  .making-grid{display:block}
+  .making-visual{position:sticky;top:70px;height:min(36svh,330px);aspect-ratio:auto;z-index:2;box-shadow:0 18px 34px rgba(23,20,16,.16)}
+  .make-step{min-height:54svh;background:var(--cream)}
+}
+@media(max-width:760px){
+  nav{padding:10px var(--pad);gap:8px}
+  .nav-links button,.bag-btn{min-height:44px}
+  .sec-title{font-size:clamp(38px,11vw,58px)}
+  .manifesto h2{font-size:clamp(38px,10.5vw,64px)}
+  .dark-ed{min-height:78svh}
+  .dark-ed h3{font-size:clamp(36px,10vw,58px)}
+  .interstitial h2{font-size:clamp(76px,24vw,150px)}
+  .inter-card{padding:26px 20px 20px}
+  .inter-card img{height:min(300px,40svh);width:auto;margin:0 auto}
+  .inter-card .row{flex-wrap:wrap}
+  .shop-tools .field{flex:1 1 220px;width:auto}
+  .shop-tools select{flex:1 1 170px;max-width:100%;min-height:50px;font-size:16px}
+  .shop-tools .tabs{width:100%}
+  .tab{padding:10px 15px}
+}
+@media(max-width:720px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+  #bundleGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .card h4{font-size:17px;overflow-wrap:break-word}
+  .card .row{flex-direction:column;align-items:stretch;gap:9px}
+  .card .mini-add{width:100%}
+  .card .price{font-size:14.5px}
+}
+@media(max-width:700px){
+  .foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px 24px}
+  .foot-grid>*:first-child{grid-column:1/-1}
+  .news-row{max-width:none}
+}
+@media(max-width:640px){
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .prod-info h2{font-size:clamp(42px,13vw,64px)}
+  .summary{padding:24px 20px}
+  .pay-opt{padding:15px 16px}
+}
+@media(max-width:560px){
+  #drawer{width:100vw}
+  .pyramid .tier{grid-template-columns:minmax(0,1fr);gap:6px}
+  .panel .pill-cta{width:100%;justify-content:center}
+  .finder-q .chip-row .chip{flex:1 1 auto}
+  #finderResult .rec{align-items:flex-start}
+  .spec-strip{gap:10px}
+  .spec-strip b{font-size:15.5px;white-space:nowrap}
+  .spec-strip span{font-size:9px;letter-spacing:.1em}
+  .hero-copy .sub{letter-spacing:.14em;line-height:1.7}
+  .eyebrow{letter-spacing:.2em;line-height:1.7}
+  .sticky-buy{gap:10px}
+  .sticky-buy b{font-size:16px}
+  .sticky-buy .pill-cta{padding:13px 18px;flex:none}
+  .cart-item{grid-template-columns:62px minmax(0,1fr);gap:13px}
+  .cart-item img{width:62px;height:80px}
+  .cart-item>b{grid-column:2}
+  .promo-row .field{min-width:0}
+  .promo-row button{flex:none;padding:0 17px}
+  .drawer-head,.drawer-items,.drawer-foot{padding-left:20px;padding-right:20px}
+}
+@media(max-width:430px){
+  :root{--pad:18px}
+  section{padding-top:58px;padding-bottom:58px}
+  .hero-bottle img.bottle{height:min(34svh,330px)}
+  .hero-desc{font-size:14px;line-height:1.6}
+  .sel-item img{height:46px}
+  .add-row{gap:10px}
+  .add-btn{padding:15px 18px;font-size:13.5px}
+  .arrow-btn{width:54px;min-height:54px}
+  .col-card .lbl{padding:36px 14px 14px}
+  .col-card .lbl b{font-size:19px}
+  .col-card .lbl span{display:none}
+  .feat .big-num{font-size:58px}
+  .review-row blockquote{font-size:17px}
+  .faq-item button{font-size:16.5px;padding:20px 2px}
+  footer .script{font-size:48px}
+  #preNote{display:none}
+}
+@media(max-width:360px){
+  .grid{gap:18px 10px}
+  .card h4{font-size:15.5px}
+  .card .notes{font-size:11.5px}
+  .card .sold{font-size:10.5px}
+  .nav-logo{font-size:29px}
+  .nav-links button,.bag-btn{font-size:11px;letter-spacing:.13em}
+  .giant{font-size:15.5vw}
+  .spec-strip b{font-size:13.5px}
+  #bundleGrid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .hero{min-height:0}
+  .hero-bottle img.bottle{height:min(58svh,340px)}
+  .dark-ed{min-height:0;padding-top:120px}
+  .making-visual{height:min(52svh,260px)}
+  .make-step{min-height:70svh}
+}
 </style>
 </head>
 <body>
@@ -652,8 +788,8 @@ footer .flinks button:hover{text-decoration:underline;text-underline-offset:4px}
   <div class="foot-base"><span>© 2026 khushbu atelier · Demo storefront</span><span>Lahore · Karachi · Islamabad</span><span>COD · Easypaisa · JazzCash · Cards</span></div>
 </footer>
 
-<div id="overlay" onclick="closeCart()"></div>
-<aside id="drawer" aria-label="Shopping bag">
+<div id="overlay" aria-hidden="true"></div>
+<aside id="drawer" aria-label="Shopping bag" aria-hidden="true" inert>
   <div class="drawer-head"><b>Your bag</b><button onclick="closeCart()" aria-label="Close bag" style="font-size:22px;padding:6px 10px">✕</button></div>
   <div class="drawer-items" id="drawerItems"></div>
   <div class="drawer-foot">
@@ -904,8 +1040,10 @@ function applyPromo(){
   if(v==='KHUSHBU10'){promoApplied=true;renderCart();toast('Promo applied — 10% off')}
   else toast('That code is not valid. Try KHUSHBU10');
 }
-function openCart(){document.getElementById('drawer').classList.add('on');document.getElementById('overlay').classList.add('on')}
-function closeCart(){document.getElementById('drawer').classList.remove('on');document.getElementById('overlay').classList.remove('on')}
+function openCart(){var d=document.getElementById('drawer');d.classList.add('on');d.removeAttribute('inert');d.setAttribute('aria-hidden','false');document.getElementById('overlay').classList.add('on')}
+function closeCart(){var d=document.getElementById('drawer');d.classList.remove('on');d.setAttribute('inert','');d.setAttribute('aria-hidden','true');document.getElementById('overlay').classList.remove('on')}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCart()});
+document.getElementById('overlay').addEventListener('click',closeCart);
 function goCheckout(){
   if(!cart.length){toast('Your bag is empty — add a fragrance first');return}
   closeCart();renderCheckout();showView('checkout');window.scrollTo(0,0);
@@ -998,7 +1136,8 @@ function showView(v){
   ['home','shop','product','checkout','confirm'].forEach(function(x){
     document.getElementById('view-'+x).classList.toggle('active',x===v);
   });
-  document.getElementById('stickyBuy').classList.toggle('show',v==='product');
+  document.body.classList.toggle('product-open',v==='product');
+  syncStickyBuy();
   syncNav();initReveals();
 }
 function scrollToId(id){
@@ -1011,7 +1150,11 @@ function syncNav(){
   var heroH=document.getElementById('hero').offsetHeight;
   nav.classList.toggle('solid',!home||window.scrollY>heroH-90);
 }
-window.addEventListener('scroll',syncNav,{passive:true});
+function syncStickyBuy(){
+  var product=document.getElementById('view-product').classList.contains('active');
+  document.getElementById('stickyBuy').classList.toggle('show',product&&window.scrollY>520);
+}
+window.addEventListener('scroll',function(){syncNav();syncStickyBuy()},{passive:true});
 var toastTimer=null;
 function toast(msg){
   var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');
