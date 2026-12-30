@@ -103,7 +103,7 @@ input,select,textarea{width:100%;padding:14px;border:1px solid #d4a24e55;border-
 @media(max-width:820px){.popCard{grid-template-columns:1fr}#popGl{min-height:380px}.stage{min-height:56vh}}
 </style></head><body>
 <nav><div class="logo">KHUSHBU<small>THE SCENT MUSEUM</small></div>
-<div class="links"><a href="#rooms">The Rooms</a><a href="#shop">Gift Shop</a><a href="#guest">Guestbook</a><a href="#faq">FAQs</a></div>
+<div class="links"><a href="#shop">Gift Shop</a><a href="#products">Products</a><a href="#trending">Trending</a><a href="#bestseller">Best Seller</a><a href="#faq">FAQs</a><a href="#guest">Reviews</a></div>
 <button id="bagBtn" onclick="openDrawer()">Bag<span id="bagCount">0</span></button></nav>
 
 <div id="home">
@@ -120,41 +120,25 @@ input,select,textarea{width:100%;padding:14px;border:1px solid #d4a24e55;border-
 <div class="scrollHint">SCROLL — THE SCENT CHANGES ↓</div>
 </div></section>
 
-<div class="strip"><span>↓ You are now entering the galleries</span><span>Hall I — The Entrance</span></div>
-
-<section id="rooms">
-<article class="room" data-room>
-<div class="ph stage mistStage"><div class="gl3d" data-model="mist"></div><div class="stageHint">LIVE 3D · DRAG TO ROTATE</div></div>
-<div class="plaque"><div class="eyebrow reveal">Room 01 · Gallery I — North Wing</div>
-<h2 class="reveal">Mist <em>— the breath of rain</em></h2>
-<p class="reveal">A quiet gallery of sea air, damp leaves and morning fog. Cool, clean and weightless — the freshest room in the museum.</p>
-<div class="notes reveal"><div><span>TOP</span>Bergamot · Eucalyptus · Sea Salt</div><div><span>HEART</span>Rain Accord · Fig Leaf · Violet</div><div><span>BASE</span>Musk · White Cedar · Iris</div></div>
-<div class="priceRow reveal"><span class="price">Rs 4,499</span><button class="add" onclick="addToBag('mist',event)">Add to Bag</button>
-<button class="ghost" onclick="location.hash='#/product/mist'">View Exhibit</button></div></div></article>
-
-<article class="room rev" data-room>
-<div class="plaque"><div class="eyebrow reveal">Room 02 · Gallery II — East Wing</div>
-<h2 class="reveal">Midnight <em>— the oud chamber</em></h2>
-<p class="reveal">Dark woods and ancient smoke. A nocturnal exhibit — deep, resinous and unforgettable. Our best seller, kept under low light.</p>
-<div class="notes reveal"><div><span>TOP</span>Black Pepper · Cardamom · Bergamot</div><div><span>HEART</span>Oud · Rose · Patchouli</div><div><span>BASE</span>Leather · Amber · Smoked Woods</div></div>
-<div class="priceRow reveal"><span class="price">Rs 5,499</span><button class="add" onclick="addToBag('midnight',event)">Add to Bag</button>
-<button class="ghost" onclick="location.hash='#/product/midnight'">View Exhibit</button></div></div>
-<div class="ph stage midnightStage"><div class="gl3d" data-model="midnight"></div><div class="stageHint">LIVE 3D · DRAG TO ROTATE</div></div></article>
-
-<article class="room" data-room>
-<div class="ph stage marigoldStage"><div class="gl3d" data-model="marigold"></div><div class="stageHint">LIVE 3D · DRAG TO ROTATE</div></div>
-<div class="plaque"><div class="eyebrow reveal">Room 03 · Gallery III — Sun Court</div>
-<h2 class="reveal">Marigold <em>— the garden of light</em></h2>
-<p class="reveal">Sun-warmed petals and spiced honey. A floral installation blooming in gold — new to the museum this season.</p>
-<div class="notes reveal"><div><span>TOP</span>Mandarin · Neroli · Pink Pepper</div><div><span>HEART</span>Marigold · Jasmine · Tuberose</div><div><span>BASE</span>Honey · Vanilla · Sandalwood</div></div>
-<div class="priceRow reveal"><span class="price">Rs 4,799</span><button class="add" onclick="addToBag('marigold',event)">Add to Bag</button>
-<button class="ghost" onclick="location.hash='#/product/marigold'">View Exhibit</button></div></div></article>
-</section>
-
 <section class="shop" id="shop"><div class="eyebrow" style="text-align:center">The Gift Shop · Hall IV</div>
 <h2>Take a piece of <em>the museum</em> home.</h2><p class="sub">Every product modelled in Blender 3D. Click any product — it flies to you and rotates. Buy 2 Get 1 Free · Free delivery over Rs 5,000</p>
 <div class="shelf" id="giftShelf"><div id="giftGl"></div><div class="stageHint">LIVE 3D SHELF · DRAG TO LOOK · CLICK A BOTTLE</div></div>
+</section>
+<section class="shop" id="products"><div class="eyebrow" style="text-align:center">The Collection</div>
+<h2>Our <em>Products</em></h2><p class="sub">Click any product — it flies to you and rotates in 3D.</p>
 <div class="grid" id="grid"></div></section>
+<section class="shop" id="trending" style="background:#150d07"><div class="eyebrow" style="text-align:center">Most Loved This Week</div>
+<h2>Trending <em>Products</em></h2><p class="sub">The exhibits everyone is taking home.</p>
+<div class="grid" id="trendGrid"></div></section>
+<section class="shop" id="bestseller"><div class="eyebrow" style="text-align:center">No. 1 in the Museum</div>
+<h2>Best <em>Seller</em></h2><p class="sub">Midnight — the oud chamber, our most gifted scent.</p>
+<div class="grid" id="bestGrid"></div></section>
+
+<section class="faq" id="faq"><h2>Visitor questions</h2>
+<details><summary>How long does the scent last?</summary><p>8–12 hours on skin, longer on fabric. Each exhibit is an eau de parfum at 20% concentration.</p></details>
+<details><summary>What if I choose the wrong room?</summary><p>Start with the Discovery Set — all four exhibits in 2ml vials for Rs 999, fully redeemable against a full bottle.</p></details>
+<details><summary>Delivery and payment?</summary><p>2–4 working days nationwide. Cash on Delivery, card and bank transfer. Free delivery over Rs 5,000.</p></details>
+<details><summary>Returns?</summary><p>Unopened bottles return within 14 days, no questions asked.</p></details></section>
 
 <section class="guest" id="guest"><div class="eyebrow">Museum Guestbook</div><h2>Leaves from our visitors</h2>
 <div class="cols">
@@ -162,12 +146,6 @@ input,select,textarea{width:100%;padding:14px;border:1px solid #d4a24e55;border-
 <blockquote><div class="stars">★★★★★</div>“Midnight is pure theatre. Dark, woody, unforgettable. The oud chamber alone is worth the visit.”<cite>— Daniel R. · Visited Room 02</cite></blockquote>
 <blockquote><div class="stars">★★★★★</div>“Marigold made me smile. It glows like sunlight. KHUSHBU has turned perfume into a museum I want to return to.”<cite>— Sofia L. · Visited Room 03</cite></blockquote>
 </div><p style="margin-top:36px"><b>4.9 average</b> · from 2,300+ guests</p></section>
-
-<section class="faq" id="faq"><h2>Visitor questions</h2>
-<details><summary>How long does the scent last?</summary><p>8–12 hours on skin, longer on fabric. Each exhibit is an eau de parfum at 20% concentration.</p></details>
-<details><summary>What if I choose the wrong room?</summary><p>Start with the Discovery Set — all four exhibits in 2ml vials for Rs 999, fully redeemable against a full bottle.</p></details>
-<details><summary>Delivery and payment?</summary><p>2–4 working days nationwide. Cash on Delivery, card and bank transfer. Free delivery over Rs 5,000.</p></details>
-<details><summary>Returns?</summary><p>Unopened bottles return within 14 days, no questions asked.</p></details></section>
 
 <footer><div class="big">KHUSHBU</div><p>THE SCENT MUSEUM · OPEN DAILY 10–8<br>Shop · Rooms · Gift Shop · Guestbook · FAQs<br>Demo details — brand, prices and reviews will be replaced with the client's.</p></footer>
 </div>
@@ -208,6 +186,12 @@ $('grid').innerHTML=Object.entries(PRODUCTS).map(([id,p])=>`<article class="card
 <div class="row"><span class="price" style="font-size:22px">${fmt(p.price)}</span>
 <button class="add" onclick="event.stopPropagation();addToBag('${id}',event)">Add +</button></div>
 <button class="ghost" style="margin-top:12px;width:100%" onclick="event.stopPropagation();openPop('${id}',event)">Rotate in 3D ⟳</button></div></article>`).join('');
+const cardHTML=([id,p],tag)=>`<article class="card" onclick="openPop('${id}',event)"><img src="${p.img}" alt="${p.name}">
+<div class="b"><span class="badge">${tag}</span><h3>${p.name}</h3><p>${p.notes}<br><span class="stars">★★★★★</span> 4.9</p>
+<div class="row"><span class="price" style="font-size:22px">${fmt(p.price)}</span>
+<button class="add" onclick="event.stopPropagation();addToBag('${id}',event)">Add +</button></div></div></article>`;
+$('trendGrid').innerHTML=[['mist','TRENDING #1'],['marigold','TRENDING #2'],['ember','TRENDING #3'],['midnightMini','TRENDING #4']].map(([id,t])=>cardHTML([id,PRODUCTS[id]],t)).join('');
+$('bestGrid').innerHTML=[['midnight','BEST SELLER'],['ember','2,300+ SOLD'],['mist','MOST GIFTED'],['marigold','NEW FAVOURITE']].map(([id,t])=>cardHTML([id,PRODUCTS[id]],t)).join('');
 function setScent(i){cur=i;const s=SCENTS[i],p=PRODUCTS[s.id];
 $('hero').className=s.cls;$('giant').textContent=s.giant;$('exNo').textContent=s.ex;
 $('hName').innerHTML=s.title;$('hDesc').textContent=s.desc;$('hPrice').textContent=fmt(p.price);
