@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KHUSHBU — The Scent Museum</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:Jost,sans-serif;font-weight:300;letter-spacing:.02em;background:#0f0a06;color:#f6ecd9}img{display:block;max-width:100%}
-h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:.01em}button{font-family:inherit;cursor:pointer}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Montserrat,sans-serif;font-weight:600;letter-spacing:.02em;background:#0f0a06;color:#f6ecd9}img{display:block;max-width:100%}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif;font-weight:800;letter-spacing:0}button{font-family:inherit;cursor:pointer}
 nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:linear-gradient(#0f0a06e6,transparent)}
 .logo{letter-spacing:.35em;font-weight:600}.logo small{display:block;letter-spacing:.3em;font-size:9px;color:#d4a24e}
 nav .links{display:flex;gap:26px;font-size:13px}nav a{color:#f6ecd9;text-decoration:none}
@@ -17,7 +17,7 @@ nav .links{display:flex;gap:26px;font-size:13px}nav a{color:#f6ecd9;text-decorat
 #hero.midnight{background:radial-gradient(900px 600px at 50% 38%,#22365e,#0d1526 55%,#070b14)}
 #hero.marigold{background:radial-gradient(900px 600px at 50% 38%,#8a5a10,#2e1d05 55%,#170f03)}
 .spot{position:absolute;left:50%;top:0;transform:translateX(-50%);width:520px;height:78vh;background:linear-gradient(rgba(255,214,140,.28),transparent 75%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);pointer-events:none}
-.giant{position:absolute;inset:0;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:clamp(90px,17vw,260px);letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(232,197,132,.45);pointer-events:none;white-space:nowrap}
+.giant{position:absolute;inset:0;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:clamp(90px,17vw,260px);letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(232,197,132,.45);pointer-events:none;white-space:nowrap}
 #gl{position:absolute;inset:0}#gl canvas{width:100%;height:100%;display:block;cursor:pointer}
 .pedestal{display:none;position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);width:min(430px,70vw);height:54px;background:linear-gradient(#8a7a63,#57493a);border-radius:4px;box-shadow:0 30px 60px #000c}
 .heroInfo{position:absolute;left:6vw;top:50%;transform:translateY(-50%);max-width:400px;z-index:3;background:transparent;transition:left .9s cubic-bezier(.4,0,.2,1),right .9s cubic-bezier(.4,0,.2,1)}
@@ -25,13 +25,13 @@ nav .links{display:flex;gap:26px;font-size:13px}nav a{color:#f6ecd9;text-decorat
 .eyebrow{letter-spacing:.35em;font-size:11px;color:#d4a24e;text-transform:uppercase}
 .heroInfo h1{font-size:clamp(44px,6vw,76px);line-height:1.02;margin:10px 0}.heroInfo h1 em{color:#ecc987}
 .heroInfo p{color:#e6d9c3;line-height:1.6;font-size:15px}
-.priceRow{display:flex;gap:18px;align-items:center;margin-top:20px}.price{font-family:'Cormorant Garamond',serif;font-size:30px}
+.priceRow{display:flex;gap:18px;align-items:center;margin-top:20px}.price{font-family:'Playfair Display',serif;font-size:30px}
 .add{background:linear-gradient(135deg,#ecc987,#c68f35);color:#0f0a06;border:0;border-radius:99px;padding:14px 26px;font-weight:700}
 .add:hover{background:#ecc987}.ghost{background:none;border:1px solid #d4a24e;color:#f6ecd9;border-radius:99px;padding:13px 24px}
 .rail{position:absolute;left:50%;bottom:13vh;transform:translateX(-50%);display:flex;flex-direction:row;gap:12px;z-index:3}
 .rail button{width:58px;height:72px;border:1px solid #d4a24e66;border-radius:10px;overflow:hidden;padding:0;background:#000}.rail img{width:100%;height:100%;object-fit:cover}
 .rail button.on{border-color:#ecc987;box-shadow:0 0 0 2px #ecc98766}
-.idx{position:absolute;left:50%;bottom:2.6vh;transform:translateX(-50%);text-align:center;z-index:3}.idx b{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300}
+.idx{position:absolute;left:50%;bottom:2.6vh;transform:translateX(-50%);text-align:center;z-index:3}.idx b{font-family:'Playfair Display',serif;font-size:44px;font-weight:300}
 .scrollHint{display:none;position:absolute;left:50%;bottom:26px;transform:translateX(-50%);letter-spacing:.3em;font-size:10px;color:#d4a24e;z-index:3}
 .noteTag{display:none;position:absolute;z-index:2;border:1px solid #d4a24e55;background:#0f0a0699;padding:7px 12px;border-radius:99px;font-size:11px;letter-spacing:.15em}
 /* ROOMS */
@@ -65,10 +65,10 @@ nav .links{display:flex;gap:26px;font-size:13px}nav a{color:#f6ecd9;text-decorat
 .guest blockquote{border-top:1px solid #b98d4f;padding-top:18px;line-height:1.7}.guest cite{display:block;margin-top:12px;font-style:normal;font-weight:600;font-size:13px}
 .stars{color:#b98d4f;letter-spacing:3px}
 .faq{padding:10vh 5vw;max-width:860px;margin:auto}.faq h2{font-size:48px;margin-bottom:30px}
-.faq details{border-bottom:1px solid #d4a24e33;padding:18px 0}.faq summary{cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:22px}
+.faq details{border-bottom:1px solid #d4a24e33;padding:18px 0}.faq summary{cursor:pointer;font-family:'Playfair Display',serif;font-size:22px}
 .faq p{color:#e6d9c3;line-height:1.7;padding-top:10px}
 footer{background:#0d0805;padding:8vh 5vw 30px;text-align:center}
-footer .big{font-family:'Cormorant Garamond',serif;font-size:clamp(54px,10vw,130px);letter-spacing:.12em;color:transparent;-webkit-text-stroke:1px #d4a24e88}
+footer .big{font-family:'Playfair Display',serif;font-size:clamp(54px,10vw,130px);letter-spacing:.12em;color:transparent;-webkit-text-stroke:1px #d4a24e88}
 footer p{color:#a98f68;font-size:13px;line-height:2}
 /* DRAWER + PAGES */
 #drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,92vw);background:#f7efdd;color:#1c1108;z-index:80;transform:translateX(105%);transition:transform .45s;padding:26px;overflow:auto}
